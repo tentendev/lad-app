@@ -3,13 +3,13 @@ import type { SiteUpdate } from "@/domain/siteUpdates";
 
 export const SITE_UPDATES: SiteUpdate[] = [
   {
-    "id": "2026-11-30-xavier-daily-confirmed",
-    "date": "2026-11-30",
+    "id": "2026-12-08-zayne-rerun-confirmed",
+    "date": "2026-12-08",
     "items": [
       {
         "type": "schedule",
-        "title": "沈星回日卡3.0｜12/3–12/17",
-        "body": "沈星回日卡3.0 排期確認為 12/3–12/17，月曆由預測改為已確認。"
+        "title": "黎深脈脈傾音復刻｜12/10–12/17",
+        "body": "官方排期確認為 12/10–12/17，原預測 12/14–12/22 已同步調整。"
       }
     ]
   }
