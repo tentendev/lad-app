@@ -2,7 +2,7 @@
 import type { ScheduleEvent } from "@/domain/types";
 
 export const SCHEDULE_META = {
-  "updated": "2026-12-08",
+  "updated": "2026-12-16",
   "label": "排期整理",
   "forecastSource": "排期預測1007.jpg、2026-10-24 排期推算（至 2027-07）"
 };
@@ -250,9 +250,9 @@ export const SCHEDULE: ScheduleEvent[] = [
   {
     "name": "夏以晝沈冥日卡2.0復刻",
     "type": "rerun",
-    "start": "2026-12-22",
-    "end": "2026-12-29",
-    "tentative": true,
+    "start": "2026-12-18",
+    "end": "2026-12-25",
+    "tentative": false,
     "leads": [
       "夏以晝"
     ]
