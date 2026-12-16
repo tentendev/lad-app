@@ -220,7 +220,7 @@ export function calculateResources(draft: CalculatorDraft): ResourcePlan {
     totalPulls,
     officialTickets,
     initialTickets,
-    milestoneTickets: Math.max(0, officialTickets - initialTickets),
+    milestoneTickets: Math.max(0, estimatedTickets - initialTickets),
     ownedTicketPulls,
     requiredDia,
     gapDia,

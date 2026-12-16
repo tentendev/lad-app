@@ -4,7 +4,7 @@ import { Input } from "@heroui/react/input";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 
-import { DIA_PER_PULL, MONTHLY_DIA, PACK_OTHER } from "@/data/packs";
+import { DIA_PER_PULL, MONTHLY_DIA, PACK_OTHER, PACK_POOL_ESTIMATES } from "@/data/packs";
 import { bestTierPrice, type GapPackRecommendation } from "@/domain/calculator";
 import { CURRENCY_LABELS, CURRENCY_SYMBOLS, formatCurrency as formatMoney, formatNumber } from "@/domain/format";
 import { CURRENCIES, CALCULATOR_POOLS, type Currency, type Pool, type PullGoal } from "@/domain/types";
@@ -97,6 +97,7 @@ export function CalculatorScreenWeb() {
                   {CALCULATOR_POOLS.map((pool) => <option key={pool}>{pool}</option>)}
                 </select>
               </label>
+              {PACK_POOL_ESTIMATES[draft.pool] ? <p className="currency-note full" role="status">{PACK_POOL_ESTIMATES[draft.pool]}</p> : null}
               <p className="section-meta full">② 再輸入持有資源與抽卡目標</p>
               <label className="field-wrap"><span className="field-label">目前持有（鑽）</span><Input aria-label="目前持有鑽石" type="number" min="0" step="1" placeholder="0" value={draft.cur ? String(draft.cur) : ""} onChange={event => model.updateNumber("cur", Number(event.target.value))} /></label>
               <div className="field-wrap">
@@ -106,8 +107,9 @@ export function CalculatorScreenWeb() {
               <div className="goal-rules full" id="calculator-goal-rules" hidden={!rulesOpen} role="note" aria-label="抽卡保底與抽數繼承規則">
                 <strong>抽數規則</strong>
                 <ul>
-                  <li>日卡池以外的活動池：140 抽內必得當期活動五星卡。</li>
+                  <li>月卡、生日與混池（含復刻）：140 抽內必得當期活動五星卡。</li>
                   <li>日卡池：140 抽可得活動五星卡；累計 150 抽會送自選盒，選一張當期日卡。</li>
+                  <li>日卡復刻池的保底、返還與自選盒規則尚待當期公告確認。</li>
                   <li>一般活動池之間會繼承抽數；復刻池只繼承同一復刻池的抽數。</li>
                 </ul>
                 <p className="section-meta">以上沿用原始版整理，實際規則請以當期遊戲內公告為準。</p>

@@ -6,7 +6,7 @@ import { normalizeCurrency, todayKey } from "@/domain/format";
 import type { CalculatorDraft, Currency, PendingExpense, Pool, ReserveUnit } from "@/domain/types";
 import { storage } from "@/data/repositories/storage";
 import { STORAGE_KEYS } from "@/data/repositories/storage.types";
-import { DIA_PER_PULL, getPackTiers } from "@/data/packs";
+import { DIA_PER_PULL, PACK_POOL_ESTIMATES, getPackTiers } from "@/data/packs";
 
 export function useCalculatorModel() {
   const [draft, setDraft] = useState<CalculatorDraft>(DEFAULT_CALCULATOR_DRAFT);
@@ -101,7 +101,7 @@ export function useCalculatorModel() {
     try {
       await storage.set(STORAGE_KEYS.pendingExpense, {
         amt: selectedPacks.cost, currency: draft.currency ?? "TWD", cat: "抽卡禮包", date: todayKey(),
-        note: `${selectedPacks.estimatedPrices ? "地區售價推估 · " : ""}${draft.pool} · ${selectedPacks.items.join("、")}`,
+        note: `${selectedPacks.estimatedPrices ? "禮包推估 · " : ""}${draft.pool} · ${selectedPacks.items.join("、")}`,
       } satisfies PendingExpense);
       setStorageError(null);
       return true;
@@ -142,7 +142,7 @@ export function useCalculatorModel() {
       amt: planCost,
       currency: "TWD",
       cat: "抽卡禮包",
-      note: `${context?.trim() ? `${context.trim()} · ` : ""}${pool} · 買到第 ${tier.trim()} 階`,
+      note: `${PACK_POOL_ESTIMATES[pool] ? "禮包推估 · " : ""}${context?.trim() ? `${context.trim()} · ` : ""}${pool} · 買到第 ${tier.trim()} 階`,
       date: todayKey(),
     };
     try {

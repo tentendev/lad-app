@@ -1,7 +1,7 @@
 import { POOLS, type Currency, type Pool, type RegionalPackTier } from "../domain/types";
-import { PACK_DATA, REGIONAL_PACK_PRICES, REGIONAL_PACK_PRICE_REFERENCES } from "./packData";
+import { PACK_DATA, PACK_POOL_ESTIMATES, REGIONAL_PACK_PRICES, REGIONAL_PACK_PRICE_REFERENCES } from "./packData";
 
-export { MONTHLY_DIA, DIA_PER_PULL, OFFICIAL_TICKET_RULES, PACK_DATA, PACK_OTHER } from "./packData";
+export { MONTHLY_DIA, DIA_PER_PULL, OFFICIAL_TICKET_RULES, PACK_DATA, PACK_OTHER, PACK_POOL_ESTIMATES } from "./packData";
 
 export function normalizePool(value: unknown): Pool {
   if (value === "復刻池" || value === "月卡／生日復刻池") return "生日復刻池";
@@ -22,7 +22,10 @@ export function resolvePackPrice(pool: Pool, tier: string, currency: Currency = 
   const base = PACK_DATA[pool].find(item => item.tier === tier);
   const missing = (method: string) => ({ price: null, status: "missing" as const, source: "", method });
   if (!base) return missing("缺少禮包內容");
-  if (currency === "TWD") return { price: base.price, status: "confirmed" as const, source: base.source ?? "戀與深空_禮包總表", method: base.source ? "玩家截圖實價" : "台灣原始資料" };
+  if (currency === "TWD") {
+    if (PACK_POOL_ESTIMATES[pool]) return { price: base.price, status: "estimated" as const, source: "月卡／生日復刻池台灣原始資料", method: "暫按月卡／生日復刻池五階禮包估算，日卡復刻尚待確認" };
+    return { price: base.price, status: "confirmed" as const, source: base.source ?? "戀與深空_禮包總表", method: base.source ? "玩家截圖實價" : "台灣原始資料" };
+  }
   const rows = REGIONAL_PACK_PRICES.filter(row => row.currency === currency);
   const direct = rows.filter(row => row.pool === pool && row.tier === tier);
   if (direct.length) {
@@ -37,7 +40,7 @@ export function resolvePackPrice(pool: Pool, tier: string, currency: Currency = 
     const confirmed = "confirmed" in reference && reference.confirmed;
     return { price: matches[0].price, status: confirmed ? "confirmed" as const : "estimated" as const, source: matches[0].source, method: confirmed ? `使用者確認：比照${reference.referencePool}第${reference.referenceTier}階售價（${reference.confirmedAt}）` : `參考${reference.referencePool}第${reference.referenceTier}階截圖售價` };
   }
-  if (pool === "混池復刻池") return missing("混池復刻池地區售價待確認");
+  if (pool === "日卡池" || pool === "日卡復刻池" || pool === "混池復刻池") return missing(`${pool}地區售價待確認`);
   const anchors = rows.filter(row => row.pool === "混池").sort((a, b) => a.twdPrice - b.twdPrice);
   const match = anchors.find(row => row.twdPrice === base.price);
   if (match) return { price: match.price, status: "estimated" as const, source: match.source, method: `參考混池 NT$${base.price} 同價位禮包` };

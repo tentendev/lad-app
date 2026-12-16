@@ -281,6 +281,7 @@ export function pullGoalForSourceEvent(goals: PullGoal[], sourceEvent: string | 
 }
 
 export function poolForScheduleEvent(event: ScheduleEvent): Pool | null {
+  if (event.type === "rerun" && /日卡/.test(event.name)) return "日卡復刻池";
   const pools: Partial<Record<ScheduleEvent["type"], Pool>> = {
     daily: "日卡池",
     mixed: "混池",

@@ -6,6 +6,10 @@ export const MONTHLY_DIA = 7060;
 
 export const DIA_PER_PULL = 150;
 
+export const PACK_POOL_ESTIMATES: Partial<Record<Pool, string>> = {
+  "日卡復刻池": "日卡復刻池尚待開池確認，禮包價格、抽數及限購數暫比照月卡／生日復刻池五階禮包估算。贈券、累抽返還與自選盒尚未確認，試算暫不自動計入；官方金券可手動修改。"
+};
+
 export const OFFICIAL_TICKET_RULES: Record<Pool, TicketRule> = {
   "日卡池": {
     "initial": 10,
@@ -57,6 +61,10 @@ export const OFFICIAL_TICKET_RULES: Record<Pool, TicketRule> = {
   },
   "生日池": {
     "initial": 20,
+    "milestones": []
+  },
+  "日卡復刻池": {
+    "initial": 0,
     "milestones": []
   },
   "月卡復刻池": {
@@ -141,7 +149,9 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "packPulls": 2,
       "cumPulls": 15,
       "cumCost": 225,
-      "per": 15
+      "per": 15,
+      "source": "references/prices/日卡池-台幣.PNG",
+      "received": "2026-12-16"
     },
     {
       "tier": "三",
@@ -150,7 +160,9 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "packPulls": 6,
       "cumPulls": 45,
       "cumCost": 975,
-      "per": 25
+      "per": 25,
+      "source": "references/prices/日卡池-台幣.PNG",
+      "received": "2026-12-16"
     },
     {
       "tier": "四",
@@ -159,7 +171,9 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "packPulls": 10,
       "cumPulls": 95,
       "cumCost": 2575,
-      "per": 32
+      "per": 32,
+      "source": "references/prices/日卡池-台幣.PNG",
+      "received": "2026-12-16"
     },
     {
       "tier": "五",
@@ -168,7 +182,9 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "packPulls": 12,
       "cumPulls": 131,
       "cumCost": 3745,
-      "per": 32.5
+      "per": 32.5,
+      "source": "references/prices/日卡池-台幣.PNG",
+      "received": "2026-12-16"
     },
     {
       "tier": "六",
@@ -177,7 +193,9 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "packPulls": 20,
       "cumPulls": 331,
       "cumCost": 11945,
-      "per": 41
+      "per": 41,
+      "source": "references/prices/日卡池-台幣.PNG",
+      "received": "2026-12-16"
     },
     {
       "tier": "七",
@@ -186,7 +204,9 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "packPulls": 40,
       "cumPulls": 371,
       "cumCost": 13635,
-      "per": 42.25
+      "per": 42.25,
+      "source": "references/prices/日卡池-台幣.PNG",
+      "received": "2026-12-16"
     }
   ],
   "混池": [
@@ -391,6 +411,53 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "cumPulls": 271,
       "cumCost": 11635,
       "per": null
+    }
+  ],
+  "日卡復刻池": [
+    {
+      "tier": "一",
+      "price": 30,
+      "qty": 1,
+      "packPulls": 2,
+      "cumPulls": 2,
+      "cumCost": 30,
+      "per": 15
+    },
+    {
+      "tier": "二",
+      "price": 150,
+      "qty": 1,
+      "packPulls": 6,
+      "cumPulls": 8,
+      "cumCost": 180,
+      "per": 25
+    },
+    {
+      "tier": "三",
+      "price": 320,
+      "qty": 1,
+      "packPulls": 10,
+      "cumPulls": 18,
+      "cumCost": 500,
+      "per": 32
+    },
+    {
+      "tier": "四",
+      "price": 390,
+      "qty": 3,
+      "packPulls": 12,
+      "cumPulls": 54,
+      "cumCost": 1670,
+      "per": 32.5
+    },
+    {
+      "tier": "五",
+      "price": 820,
+      "qty": 10,
+      "packPulls": 20,
+      "cumPulls": 254,
+      "cumCost": 9870,
+      "per": 41
     }
   ],
   "月卡復刻池": [
@@ -898,6 +965,76 @@ export const REGIONAL_PACK_PRICES = [
     "received": "2026-10-07"
   },
   {
+    "pool": "日卡池",
+    "tier": "一",
+    "currency": "HKD",
+    "twdPrice": 15,
+    "price": 5,
+    "source": "references/prices/日卡池-港幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "二",
+    "currency": "HKD",
+    "twdPrice": 30,
+    "price": 8,
+    "source": "references/prices/日卡池-港幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "三",
+    "currency": "HKD",
+    "twdPrice": 150,
+    "price": 38,
+    "source": "references/prices/日卡池-港幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "四",
+    "currency": "HKD",
+    "twdPrice": 320,
+    "price": 78,
+    "source": "references/prices/日卡池-港幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "五",
+    "currency": "HKD",
+    "twdPrice": 390,
+    "price": 98,
+    "source": "references/prices/日卡池-港幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "六",
+    "currency": "HKD",
+    "twdPrice": 820,
+    "price": 218,
+    "source": "references/prices/日卡池-港幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "七",
+    "currency": "HKD",
+    "twdPrice": 1690,
+    "price": 428,
+    "source": "references/prices/日卡池-港幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
     "pool": "生日池",
     "tier": "一",
     "currency": "HKD",
@@ -1148,6 +1285,76 @@ export const REGIONAL_PACK_PRICES = [
     "received": "2026-10-07"
   },
   {
+    "pool": "日卡池",
+    "tier": "一",
+    "currency": "MYR",
+    "twdPrice": 15,
+    "price": 1.9,
+    "source": "references/prices/日卡池-馬幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "二",
+    "currency": "MYR",
+    "twdPrice": 30,
+    "price": 4.9,
+    "source": "references/prices/日卡池-馬幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "三",
+    "currency": "MYR",
+    "twdPrice": 150,
+    "price": 22.9,
+    "source": "references/prices/日卡池-馬幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "四",
+    "currency": "MYR",
+    "twdPrice": 320,
+    "price": 49.9,
+    "source": "references/prices/日卡池-馬幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "五",
+    "currency": "MYR",
+    "twdPrice": 390,
+    "price": 59.9,
+    "source": "references/prices/日卡池-馬幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "六",
+    "currency": "MYR",
+    "twdPrice": 820,
+    "price": 124.9,
+    "source": "references/prices/日卡池-馬幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
+    "pool": "日卡池",
+    "tier": "七",
+    "currency": "MYR",
+    "twdPrice": 1690,
+    "price": 249.9,
+    "source": "references/prices/日卡池-馬幣.JPG",
+    "platform": "未提供",
+    "received": "2026-12-16"
+  },
+  {
     "pool": "生日池",
     "tier": "一",
     "currency": "MYR",
@@ -1241,46 +1448,34 @@ export const REGIONAL_PACK_PRICES = [
 
 export const REGIONAL_PACK_PRICE_REFERENCES = [
   {
-    "pool": "日卡池",
+    "pool": "日卡復刻池",
     "tier": "一",
-    "referencePool": "混池",
+    "referencePool": "生日復刻池",
     "referenceTier": "一"
   },
   {
-    "pool": "日卡池",
+    "pool": "日卡復刻池",
     "tier": "二",
-    "referencePool": "混池",
+    "referencePool": "生日復刻池",
     "referenceTier": "二"
   },
   {
-    "pool": "日卡池",
+    "pool": "日卡復刻池",
     "tier": "三",
-    "referencePool": "混池",
+    "referencePool": "生日復刻池",
     "referenceTier": "三"
   },
   {
-    "pool": "日卡池",
+    "pool": "日卡復刻池",
     "tier": "四",
-    "referencePool": "混池",
+    "referencePool": "生日復刻池",
     "referenceTier": "四"
   },
   {
-    "pool": "日卡池",
+    "pool": "日卡復刻池",
     "tier": "五",
-    "referencePool": "混池",
+    "referencePool": "生日復刻池",
     "referenceTier": "五"
-  },
-  {
-    "pool": "日卡池",
-    "tier": "六",
-    "referencePool": "混池",
-    "referenceTier": "七"
-  },
-  {
-    "pool": "日卡池",
-    "tier": "七",
-    "referencePool": "混池",
-    "referenceTier": "八"
   },
   {
     "pool": "月卡池",

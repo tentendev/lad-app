@@ -6,6 +6,7 @@ import { ScrollView, Share, Switch, View } from "react-native";
 import { Button, Card, Typography } from "@/ui/NativeComponents";
 
 import { recommendPacksForGap, type GapPackRecommendation } from "@/domain/calculator";
+import { PACK_POOL_ESTIMATES } from "@/data/packs";
 import { formatCurrency, formatNumber, todayKey } from "@/domain/format";
 import { pullPlanToText } from "@/domain/planner";
 import { CALCULATOR_POOLS, type Pool, type PullGoal, type ResourceCheckIn } from "@/domain/types";
@@ -173,6 +174,7 @@ export function PlannerSectionNative({
                 </Button>
               ))}
             </ScrollView>
+            {PACK_POOL_ESTIMATES[model.goalDraft.pool] ? <Typography className="type-label text-muted">{PACK_POOL_ESTIMATES[model.goalDraft.pool]}</Typography> : null}
           </View>
           <PlannerField
             label="目標抽數"
@@ -286,6 +288,7 @@ export function PlannerSectionNative({
               <View className="flex-1 gap-1">
                 <Typography.Paragraph className="font-semibold text-ink">{item.goal.title}</Typography.Paragraph>
                 <Typography className="type-label text-muted">{item.goal.deadline}{item.goal.tentative ? " · 預測" : ""} · {item.goal.pool}</Typography>
+                {PACK_POOL_ESTIMATES[item.goal.pool] ? <Typography className="type-label text-muted">{PACK_POOL_ESTIMATES[item.goal.pool]}</Typography> : null}
               </View>
               <View className={`rounded-full border px-2 py-1 ${item.status === "short" ? "border-[#ffe08a]" : item.status === "safe" ? "border-[#7af0c8]" : "border-line"}`}>
                 <Typography className="type-label text-ink">{item.status === "past" ? "已結束" : item.status === "skipped" ? "情境暫停" : item.status === "short" ? "需要調整" : "可達成"}</Typography>

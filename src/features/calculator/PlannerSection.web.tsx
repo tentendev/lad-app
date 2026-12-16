@@ -4,6 +4,7 @@ import { Input } from "@heroui/react/input";
 import { useEffect, useMemo, useState } from "react";
 
 import { recommendPacksForGap, type GapPackRecommendation } from "@/domain/calculator";
+import { PACK_POOL_ESTIMATES } from "@/data/packs";
 import { formatCurrency, formatNumber, todayKey } from "@/domain/format";
 import { pullPlanToText } from "@/domain/planner";
 import { CALCULATOR_POOLS, type Pool, type PullGoal, type ResourceCheckIn } from "@/domain/types";
@@ -214,6 +215,7 @@ export function PlannerSectionWeb({
               >
                 {CALCULATOR_POOLS.map((pool) => <option key={pool}>{pool}</option>)}
               </select>
+              {PACK_POOL_ESTIMATES[model.goalDraft.pool] ? <span className="section-meta">{PACK_POOL_ESTIMATES[model.goalDraft.pool]}</span> : null}
             </label>
             <label className="field-wrap">
               <span className="field-label">目標抽數</span>
@@ -355,6 +357,7 @@ export function PlannerSectionWeb({
                     <div>
                       <h3>{item.goal.title}</h3>
                       <p>{item.goal.deadline}{item.goal.tentative ? " · 預測" : ""} · {item.goal.pool}</p>
+                      {PACK_POOL_ESTIMATES[item.goal.pool] ? <p className="section-meta">{PACK_POOL_ESTIMATES[item.goal.pool]}</p> : null}
                     </div>
                     <span className={`planner-status ${item.status}`}>
                       {item.status === "past" ? "已結束" : item.status === "skipped" ? "情境暫停" : item.status === "short" ? "需要調整" : "可達成"}

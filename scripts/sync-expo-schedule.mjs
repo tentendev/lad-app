@@ -27,6 +27,7 @@ const generated = [
   'import type { Pool, PackTier, TicketRule } from "@/domain/types";',
   `export const MONTHLY_DIA = ${JSON.stringify(context.window.MONTHLY_DIA)};`,
   'export const DIA_PER_PULL = 150;',
+  `export const PACK_POOL_ESTIMATES: Partial<Record<Pool, string>> = ${JSON.stringify(context.window.PACK_POOL_ESTIMATES, null, 2)};`,
   `export const OFFICIAL_TICKET_RULES: Record<Pool, TicketRule> = ${JSON.stringify(context.window.OFFICIAL_TICKET_RULES, null, 2)};`,
   `export const PACK_DATA: Record<Pool, PackTier[]> = ${JSON.stringify(packData, null, 2)};`,
   `export const PACK_OTHER = ${JSON.stringify(context.window.PACK_OTHER, null, 2)};`,

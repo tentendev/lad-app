@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 import { Button, Card, Typography } from "@/ui/NativeComponents";
 import Svg, { Path, Rect } from "react-native-svg";
 
-import { DIA_PER_PULL, MONTHLY_DIA, PACK_OTHER } from "@/data/packs";
+import { DIA_PER_PULL, MONTHLY_DIA, PACK_OTHER, PACK_POOL_ESTIMATES } from "@/data/packs";
 import { bestTierPrice, type GapPackRecommendation } from "@/domain/calculator";
 import { CURRENCY_LABELS, CURRENCY_SYMBOLS, formatCurrency as formatMoney, formatNumber } from "@/domain/format";
 import { CURRENCIES, CALCULATOR_POOLS, type PullGoal } from "@/domain/types";
@@ -96,11 +96,12 @@ export function CalculatorScreenNative() {
       <Card className="gap-4 border border-line bg-glass p-4">
         <View className="flex-row flex-wrap items-center justify-between gap-2"><View className="flex-row items-center gap-2"><CalculatorGlyph type="diamond" /><Typography.Heading type="h4" className="type-title text-ink">抽卡目標換算</Typography.Heading></View><Button size="sm" variant="ghost" onPress={() => void model.reset()}>重設換算</Button></View>
         <NativeSelect label="① 先選擇卡池類型" value={draft.pool} options={CALCULATOR_POOLS} onChange={model.setPool} />
+        {PACK_POOL_ESTIMATES[draft.pool] ? <Typography accessibilityRole="alert" className="type-label text-muted">{PACK_POOL_ESTIMATES[draft.pool]}</Typography> : null}
         <Typography className="type-label text-muted">② 再輸入持有資源與抽卡目標</Typography>
         <NumberField placeholder="目前持有（鑽）" value={draft.cur} onChange={value => model.updateNumber("cur", value)} />
         <NumberField placeholder="目標抽數" value={draft.pulls} onChange={(value) => model.updateNumber("pulls", value)} />
         <Button variant="ghost" accessibilityState={{ expanded: rulesOpen }} onPress={() => setRulesOpen(!rulesOpen)}>保底與繼承規則 {rulesOpen ? "⌃" : "⌄"}</Button>
-        {rulesOpen ? <View className="gap-2 rounded-xl bg-white/70 p-3"><Typography className="type-body text-muted">日卡池以外的活動池：140 抽內必得當期活動五星卡。日卡池：140 抽可得活動五星卡；累計 150 抽會送自選盒，選一張當期日卡。一般活動池之間會繼承抽數；復刻池只繼承同一復刻池的抽數。</Typography><Typography className="type-label text-muted">沿用原始版整理，實際規則以當期遊戲內公告為準。</Typography></View> : null}
+        {rulesOpen ? <View className="gap-2 rounded-xl bg-white/70 p-3"><Typography className="type-body text-muted">月卡、生日與混池（含復刻）：140 抽內必得當期活動五星卡。日卡池：140 抽可得活動五星卡；累計 150 抽會送自選盒，選一張當期日卡。日卡復刻池的保底、返還與自選盒規則尚待當期公告確認。一般活動池之間會繼承抽數；復刻池只繼承同一復刻池的抽數。</Typography><Typography className="type-label text-muted">沿用原始版整理，實際規則以當期遊戲內公告為準。</Typography></View> : null}
         <NumberField placeholder="原本剩餘金券（張）" value={draft.tickets} onChange={value => model.updateNumber("tickets", value)} />
         <View className="rounded-xl border border-line bg-white/70 p-3">
           <NumberField showZero placeholder="官方金券（張）" value={resource.officialTickets} onChange={model.setOfficialTickets} />
