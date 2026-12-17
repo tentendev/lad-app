@@ -1,5 +1,4 @@
 import { WebDialog } from "@/ui/WebDialog.web";
-import { WalletResources } from "@/ui/WalletResources.web";
 import { BudgetSummary } from "@/ui/BudgetSummary.web";
 import { Button } from "@heroui/react/button";
 import { Card } from "@heroui/react/card";
@@ -286,7 +285,6 @@ export function WalletScreenWeb() {
               </div>
             </details>
 </Card>
-          <WalletResources {...model.resources}/>
           <Card className="product-card">
             <div className="section-heading">
               <h2 className="section-title heading-with-icon"><WalletGlyph type="plus" />記一筆花費</h2>

@@ -1,4 +1,3 @@
-import { WalletResources } from "@/ui/WalletResources";
 import { NativeDialog } from "@/ui/NativeDialog";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
@@ -228,7 +227,6 @@ export function WalletScreenNative() {
           {model.previousConfig ? <Button variant="ghost" isDisabled={submitting || model.writeProtected} onPress={() => void model.copyPreviousBudget()}>沿用上月 {formatCurrency(model.previousConfig.amount)}／{model.previousConfig.threshold}% 提醒</Button> : null}
         </NativeDisclosure>
 </Card>
-        <WalletResources {...model.resources}/>
       <Card className="gap-4 border border-line bg-glass p-4">
         <View className="flex-row items-center gap-2"><WalletGlyph type="plus" /><Typography.Heading type="h4" className="type-title text-ink">記一筆花費</Typography.Heading></View>
         {handoffNotice ? <Typography accessibilityRole="alert" className="type-body text-success">已帶入換算選擇，請確認金額與日期後再加入花費。</Typography> : null}
