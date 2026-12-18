@@ -135,8 +135,7 @@ describe("schedule visibility", () => {
       expect(event.name.trim().length, "排期名稱不可為空").toBeGreaterThan(0);
       expect(isValidDateKey(event.start), `${event.name} 開始日期`).toBe(true);
       if (event.end === "") {
-        expect(event.type, "只有未確認的密約可缺少結束日").toBe("pass");
-        expect(event.tentative).toBe(true);
+        expect(event.type, "密約可先確認開啟日，結束日另待補充").toBe("pass");
       } else {
         expect(isValidDateKey(event.end), `${event.name} 結束日期`).toBe(true);
         expect(event.start <= event.end, `${event.name} 起訖順序`).toBe(true);

@@ -34,14 +34,16 @@ describe("upstream HTML feature parity", () => {
     expect(SCHEDULE_META).toEqual(context.window.SCHEDULE_META);
   });
   it("exports only the opening day when the end date is unknown", () => {
-    const event = { name: "未定密約", type: "pass" as const, start: "2026-10-21", end: "", tentative: true };
-    const ics = scheduleEventToIcs(event).replaceAll("\r\n ", "");
-    expect(ics).toContain("DTEND;VALUE=DATE:20261022");
-    expect(ics).toContain("結束日待確認");
-    expect(ics).not.toContain("NaN");
-    expect(eventStatus(event, "2026-10-22").label).toBe("結束日待確認");
-    expect(eventsForDate([event], "2026-10-21")).toHaveLength(1);
-    expect(eventsForDate([event], "2026-10-22")).toHaveLength(0);
+    for (const tentative of [true, false]) {
+      const event = { name: "新密約", type: "pass" as const, start: "2026-12-29", end: "", tentative };
+      const ics = scheduleEventToIcs(event).replaceAll("\r\n ", "");
+      expect(ics).toContain("DTEND;VALUE=DATE:20261230");
+      expect(ics).toContain("結束日待確認");
+      expect(ics).not.toContain("NaN");
+      expect(eventStatus(event, "2026-12-30").label).toBe("結束日待確認");
+      expect(eventsForDate([event], "2026-12-29")).toHaveLength(1);
+      expect(eventsForDate([event], "2026-12-30")).toHaveLength(0);
+    }
   });
   it("starts with recommended quantities and computes manual cost separately", () => {
     expect(selectedPackQuantities(draft)).toEqual([5, 5, 5, 1, 0, 0, 0]);

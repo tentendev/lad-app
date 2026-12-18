@@ -9,13 +9,14 @@
    11/17–11/24 秦徹熾光淋漓復刻已確認。
    11/25–12/3 遵命飼養官復刻已確認；12/10–12/17 黎深脈脈傾音復刻已確認。
    12/18–12/25 夏以晝沈冥日卡2.0復刻已確認。
+   12/29 新密約・黎深／秦徹開啟，結束日期待確認。
    2027 年日卡、月卡、混池、生日與復刻日期皆為預測，整理至 7/26。
    生日池預測修正為祁煜 3/1–3/7、秦徹 4/13–4/19、夏以晝 6/8–6/14。
    注意：tentative 為 true 的項目屬預測資料，日期及內容皆可能變動。
    ============================================================= */
 
 window.SCHEDULE_META = {
-  updated: "2026-12-16",
+  updated: "2026-12-18",
   label: "排期整理",
   forecastSource: "排期預測1007.jpg、2026-10-24 排期推算（至 2027-07）"
 };
@@ -44,6 +45,7 @@ window.SCHEDULE = [
   { name: "沈星回日卡3.0",              type: "daily",   start: "2026-12-03", end: "2026-12-17", tentative: false, leads: ["沈星回"] },
   { name: "黎深脈脈傾音復刻",           type: "rerun",   start: "2026-12-10", end: "2026-12-17", tentative: false, leads: ["黎深"] },
   { name: "夏以晝沈冥日卡2.0復刻",       type: "rerun",   start: "2026-12-18", end: "2026-12-25", tentative: false, leads: ["夏以晝"] },
+  { name: "新密約・黎深／秦徹",          type: "pass",    start: "2026-12-29", end: "", tentative: false, leads: ["黎深", "秦徹"] },
   { name: "周年慶混池",                 type: "mixed",   start: "2026-12-31", end: "2027-01-20", tentative: true,  leads: ["沈星回", "黎深", "祁煜", "秦徹", "夏以晝"] },
   { name: "沈星回銀瀑奏鳴復刻（月卡）", type: "rerun", start: "2027-01-21", end: "2027-01-28", tentative: true, leads: ["沈星回"] },
   { name: "黎深單人月卡（新一輪）", type: "monthly", start: "2027-01-29", end: "2027-02-07", tentative: true, leads: ["黎深"] },
