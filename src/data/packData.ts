@@ -6,9 +6,7 @@ export const MONTHLY_DIA = 7060;
 
 export const DIA_PER_PULL = 150;
 
-export const PACK_POOL_ESTIMATES: Partial<Record<Pool, string>> = {
-  "日卡復刻池": "日卡復刻池台幣價格與限購數已依商店截圖更新，三種幣別共用限購 1、3、5、3、10 包。港幣、馬幣售價及未確認的禮包內容暫沿用既有估算。贈券、累抽返還與自選盒尚未確認，試算暫不自動計入；官方金券可手動修改。"
-};
+export const PACK_POOL_ESTIMATES: Partial<Record<Pool, string>> = {};
 
 export const OFFICIAL_TICKET_RULES: Record<Pool, TicketRule> = {
   "日卡池": {

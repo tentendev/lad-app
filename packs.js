@@ -9,9 +9,7 @@
 
 window.MONTHLY_DIA = 7060;                 // 月卡黨每月約可獲得鑽石
 window.PACK_POOLS  = ["日卡池","混池","月卡池","生日池","日卡復刻池","月卡復刻池","生日復刻池","混池復刻池","協會補給","其他"];
-window.PACK_POOL_ESTIMATES = {
-  "日卡復刻池": "日卡復刻池台幣價格與限購數已依商店截圖更新，三種幣別共用限購 1、3、5、3、10 包。港幣、馬幣售價及未確認的禮包內容暫沿用既有估算。贈券、累抽返還與自選盒尚未確認，試算暫不自動計入；官方金券可手動修改。"
-};
+window.PACK_POOL_ESTIMATES = {};
 window.normalizePackPool = pool=>['復刻池','月卡／生日復刻池'].includes(pool)?'生日復刻池':pool;
 window.migratePackPoolRecords = records=>{
   const migrated={...records};
