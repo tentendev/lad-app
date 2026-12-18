@@ -23,7 +23,7 @@ export function resolvePackPrice(pool: Pool, tier: string, currency: Currency = 
   const missing = (method: string) => ({ price: null, status: "missing" as const, source: "", method });
   if (!base) return missing("缺少禮包內容");
   if (currency === "TWD") {
-    if (PACK_POOL_ESTIMATES[pool]) return { price: base.price, status: "estimated" as const, source: "月卡／生日復刻池台灣原始資料", method: "暫按月卡／生日復刻池五階禮包估算，日卡復刻尚待確認" };
+    if (PACK_POOL_ESTIMATES[pool] && !base.source) return { price: base.price, status: "estimated" as const, source: "月卡／生日復刻池台灣原始資料", method: "暫按月卡／生日復刻池五階禮包估算，日卡復刻尚待確認" };
     return { price: base.price, status: "confirmed" as const, source: base.source ?? "戀與深空_禮包總表", method: base.source ? "玩家截圖實價" : "台灣原始資料" };
   }
   const rows = REGIONAL_PACK_PRICES.filter(row => row.currency === currency);

@@ -14,16 +14,21 @@ describe("daily pack evidence and provisional daily reruns", () => {
     expect(getPackTiers("日卡池")[0]).toMatchObject({ price: 15, packPulls: 1, qty: 5, priceSource: "戀與深空_禮包總表" });
   });
 
-  it("labels every provisional rerun currency as estimated and prices the full five-tier limit", () => {
-    for (const [currency, cost] of [["TWD", 9870], ["HKD", 2588], ["MYR", 1496.4]] as const) {
+  it("shares confirmed rerun limits across currencies and distinguishes TWD screenshot prices from foreign estimates", () => {
+    for (const [currency, cost] of [["TWD", 11450], ["HKD", 2936], ["MYR", 1701.8]] as const) {
       const tiers = getPackTiers("日卡復刻池", currency);
       expect(tiers).toHaveLength(5);
-      expect(tiers.every(tier => tier.priceStatus === "estimated")).toBe(true);
-      expect(tiers.at(-1)).toMatchObject({ cumPulls: 254, cumCost: cost });
-      const selected = summarizeSelectedPacks({ ...DEFAULT_CALCULATOR_DRAFT, pool: "日卡復刻池", currency, packQuantities: { 日卡復刻池: [1, 1, 1, 3, 10] } });
-      expect(selected).toMatchObject({ cost, pulls: 254, estimatedPrices: true, missingPrices: false });
+      expect(tiers.map(tier => tier.qty)).toEqual([1, 3, 5, 3, 10]);
+      expect(tiers.every(tier => tier.priceStatus === (currency === "TWD" ? "confirmed" : "estimated"))).toBe(true);
+      expect(tiers.at(-1)).toMatchObject({ cumPulls: 306, cumCost: cost });
+      const selected = summarizeSelectedPacks({ ...DEFAULT_CALCULATOR_DRAFT, pool: "日卡復刻池", currency, packQuantities: { 日卡復刻池: [1, 3, 5, 3, 10] } });
+      expect(selected).toMatchObject({ cost, pulls: 306, estimatedPrices: currency !== "TWD", missingPrices: false });
     }
-    expect(recommendPacks({ ...DEFAULT_CALCULATOR_DRAFT, pool: "日卡復刻池", pulls: 255 })).toMatchObject({ status: "overflow", planPulls: 254, planCost: 9870 });
+    expect(recommendPacks({ ...DEFAULT_CALCULATOR_DRAFT, pool: "日卡復刻池", pulls: 70 })).toMatchObject({ status: "recommended", tier: { tier: "三" }, packsAtTier: 5, planPulls: 70, planCost: 2080 });
+    expect(recommendPacks({ ...DEFAULT_CALCULATOR_DRAFT, pool: "日卡復刻池", pulls: 307 })).toMatchObject({ status: "overflow", planPulls: 306, planCost: 11450 });
+    const previous = normalizeCalculatorDraft({ ...DEFAULT_CALCULATOR_DRAFT, pool: "日卡復刻池", packQuantities: { 日卡復刻池: [1, 1, 1, 3, 10] } });
+    expect(previous.packQuantities?.日卡復刻池).toEqual([1, 1, 1, 3, 10]);
+    expect(getPackTiers("生日復刻池").map(tier => tier.qty)).toEqual([1, 1, 1, 3, 10]);
   });
 
   it("does not deduct unconfirmed rewards and preserves independent settings through backup", () => {

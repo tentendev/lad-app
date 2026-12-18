@@ -10,7 +10,7 @@
 window.MONTHLY_DIA = 7060;                 // 月卡黨每月約可獲得鑽石
 window.PACK_POOLS  = ["日卡池","混池","月卡池","生日池","日卡復刻池","月卡復刻池","生日復刻池","混池復刻池","協會補給","其他"];
 window.PACK_POOL_ESTIMATES = {
-  "日卡復刻池": "日卡復刻池尚待開池確認，禮包價格、抽數及限購數暫比照月卡／生日復刻池五階禮包估算。贈券、累抽返還與自選盒尚未確認，試算暫不自動計入；官方金券可手動修改。"
+  "日卡復刻池": "日卡復刻池台幣價格與限購數已依商店截圖更新，三種幣別共用限購 1、3、5、3、10 包。港幣、馬幣售價及未確認的禮包內容暫沿用既有估算。贈券、累抽返還與自選盒尚未確認，試算暫不自動計入；官方金券可手動修改。"
 };
 window.normalizePackPool = pool=>['復刻池','月卡／生日復刻池'].includes(pool)?'生日復刻池':pool;
 window.migratePackPoolRecords = records=>{
@@ -104,8 +104,15 @@ window.PACK_DATA = {
 window.PACK_DATA["月卡池"] = window.PACK_DATA["月卡池/生日池"];
 window.PACK_DATA["生日池"] = window.PACK_DATA["月卡池/生日池"];
 window.PACK_DATA["月卡復刻池"] = window.PACK_DATA["生日復刻池"];
-// 先採共同的五階復刻禮包模型；價格、內容與限購均屬暫估。
-window.PACK_DATA["日卡復刻池"] = window.PACK_DATA["生日復刻池"].map(tier=>({...tier}));
+// 2026-12-18 台幣售價與限購採商店截圖；第二階 6 抽、第三階 10 抽由玩家補充確認。
+// 其餘每包抽數沿用既有模型。限購為三種幣別共用，不改動月卡／生日復刻。
+window.PACK_DATA["日卡復刻池"] = [
+  {tier:"一",price:30,qty:1,packPulls:2,cumPulls:2,cumCost:30,per:15},
+  {tier:"二",price:150,qty:3,packPulls:6,cumPulls:20,cumCost:480,per:25},
+  {tier:"三",price:320,qty:5,packPulls:10,cumPulls:70,cumCost:2080,per:32},
+  {tier:"四",price:390,qty:3,packPulls:12,cumPulls:106,cumCost:3250,per:32.5},
+  {tier:"五",price:820,qty:10,packPulls:20,cumPulls:306,cumCost:11450,per:41},
+].map(tier=>({...tier,source:'references/prices/日卡復刻池-台幣.jpg',received:'2026-12-18'}));
 
 // 混池復刻比月卡／生日復刻多一階 NT$590；每包 16 抽由玩家確認。
 window.PACK_DATA["混池復刻池"] = [
@@ -147,7 +154,7 @@ window.resolvePackPrice = (pool,tier,currency='TWD')=>{
   const base=(window.PACK_DATA[pool]||[]).find(p=>p.tier===tier);
   if(!base)return {price:null,status:'missing',source:'',method:'缺少禮包內容'};
   if(currency==='TWD'){
-    if(window.PACK_POOL_ESTIMATES[pool])return {price:base.price,status:'estimated',source:'月卡／生日復刻池台灣原始資料',method:'暫按月卡／生日復刻池五階禮包估算，日卡復刻尚待確認'};
+    if(window.PACK_POOL_ESTIMATES[pool]&&!base.source)return {price:base.price,status:'estimated',source:'月卡／生日復刻池台灣原始資料',method:'暫按月卡／生日復刻池五階禮包估算，日卡復刻尚待確認'};
     return {price:base.price,status:'confirmed',source:base.source||'戀與深空_禮包總表',method:base.source?'玩家截圖實價':'台灣原始資料'};
   }
   if(!window.PACK_CURRENCIES[currency])return {price:null,status:'missing',source:'',method:'不支援的幣別'};

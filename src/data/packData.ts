@@ -7,7 +7,7 @@ export const MONTHLY_DIA = 7060;
 export const DIA_PER_PULL = 150;
 
 export const PACK_POOL_ESTIMATES: Partial<Record<Pool, string>> = {
-  "日卡復刻池": "日卡復刻池尚待開池確認，禮包價格、抽數及限購數暫比照月卡／生日復刻池五階禮包估算。贈券、累抽返還與自選盒尚未確認，試算暫不自動計入；官方金券可手動修改。"
+  "日卡復刻池": "日卡復刻池台幣價格與限購數已依商店截圖更新，三種幣別共用限購 1、3、5、3、10 包。港幣、馬幣售價及未確認的禮包內容暫沿用既有估算。贈券、累抽返還與自選盒尚未確認，試算暫不自動計入；官方金券可手動修改。"
 };
 
 export const OFFICIAL_TICKET_RULES: Record<Pool, TicketRule> = {
@@ -421,43 +421,53 @@ export const PACK_DATA: Record<Pool, PackTier[]> = {
       "packPulls": 2,
       "cumPulls": 2,
       "cumCost": 30,
-      "per": 15
+      "per": 15,
+      "source": "references/prices/日卡復刻池-台幣.jpg",
+      "received": "2026-12-18"
     },
     {
       "tier": "二",
       "price": 150,
-      "qty": 1,
+      "qty": 3,
       "packPulls": 6,
-      "cumPulls": 8,
-      "cumCost": 180,
-      "per": 25
+      "cumPulls": 20,
+      "cumCost": 480,
+      "per": 25,
+      "source": "references/prices/日卡復刻池-台幣.jpg",
+      "received": "2026-12-18"
     },
     {
       "tier": "三",
       "price": 320,
-      "qty": 1,
+      "qty": 5,
       "packPulls": 10,
-      "cumPulls": 18,
-      "cumCost": 500,
-      "per": 32
+      "cumPulls": 70,
+      "cumCost": 2080,
+      "per": 32,
+      "source": "references/prices/日卡復刻池-台幣.jpg",
+      "received": "2026-12-18"
     },
     {
       "tier": "四",
       "price": 390,
       "qty": 3,
       "packPulls": 12,
-      "cumPulls": 54,
-      "cumCost": 1670,
-      "per": 32.5
+      "cumPulls": 106,
+      "cumCost": 3250,
+      "per": 32.5,
+      "source": "references/prices/日卡復刻池-台幣.jpg",
+      "received": "2026-12-18"
     },
     {
       "tier": "五",
       "price": 820,
       "qty": 10,
       "packPulls": 20,
-      "cumPulls": 254,
-      "cumCost": 9870,
-      "per": 41
+      "cumPulls": 306,
+      "cumCost": 11450,
+      "per": 41,
+      "source": "references/prices/日卡復刻池-台幣.jpg",
+      "received": "2026-12-18"
     }
   ],
   "月卡復刻池": [

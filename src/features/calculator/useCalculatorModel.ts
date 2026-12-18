@@ -6,7 +6,7 @@ import { normalizeCurrency, todayKey } from "@/domain/format";
 import type { CalculatorDraft, Currency, PendingExpense, Pool, ReserveUnit } from "@/domain/types";
 import { storage } from "@/data/repositories/storage";
 import { STORAGE_KEYS } from "@/data/repositories/storage.types";
-import { DIA_PER_PULL, PACK_POOL_ESTIMATES, getPackTiers } from "@/data/packs";
+import { DIA_PER_PULL, getPackTiers } from "@/data/packs";
 
 export function useCalculatorModel() {
   const [draft, setDraft] = useState<CalculatorDraft>(DEFAULT_CALCULATOR_DRAFT);
@@ -142,7 +142,7 @@ export function useCalculatorModel() {
       amt: planCost,
       currency: "TWD",
       cat: "抽卡禮包",
-      note: `${PACK_POOL_ESTIMATES[pool] ? "禮包推估 · " : ""}${context?.trim() ? `${context.trim()} · ` : ""}${pool} · 買到第 ${tier.trim()} 階`,
+      note: `${getPackTiers(pool).some(tier => tier.priceStatus === "estimated") ? "禮包推估 · " : ""}${context?.trim() ? `${context.trim()} · ` : ""}${pool} · 買到第 ${tier.trim()} 階`,
       date: todayKey(),
     };
     try {
